@@ -124,8 +124,12 @@
     }
 
     @include mq($bp-desktop) {
-      flex: 0 1 29.75rem; // 476px
+      flex: 0 3 29.75rem; // 476px; below 1440 it gives up width before the hero does
       margin-top: 0;
+
+      // The year scales with this column (below), so its 200px glyphs no
+      // longer set a min-content width that stops the column shrinking
+      container-type: inline-size;
     }
 
     // Big year behind the description. Generated content with empty alt text
@@ -148,6 +152,7 @@
 
       @include mq($bp-desktop) {
         justify-self: end;
+        font-size: min(12.5rem, 42cqi); // 200px in the full 476px column
       }
     }
 
