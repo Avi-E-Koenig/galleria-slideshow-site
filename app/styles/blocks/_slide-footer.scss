@@ -69,7 +69,11 @@
       }
     }
 
-    &:hover,
+    // Design fades hover to 15% too; 50% keeps 3:1 and differs from disabled
+    &:hover {
+      opacity: 0.5;
+    }
+
     &--disabled {
       opacity: 0.15;
     }
