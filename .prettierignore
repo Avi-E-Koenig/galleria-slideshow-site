@@ -8,3 +8,5 @@ README-template.md
 AGENTS.md
 README.md
 data.json
+.vercel
+next-env.d.ts
