@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { FadeImage } from '@/components/FadeImage';
 import { assetUrl, type Painting } from '@/lib/paintings';
 
 export function ArtCard({ painting, height }: { painting: Painting; height: number }) {
@@ -9,8 +10,7 @@ export function ArtCard({ painting, height }: { painting: Painting; height: numb
       style={{ '--height': `${height}px` } as React.CSSProperties}
     >
       {/* Decorative: the link is named by the title and artist below */}
-      {/* eslint-disable-next-line @next/next/no-img-element -- assets are pre-sized, static export */}
-      <img
+      <FadeImage
         className="art-card__image"
         src={assetUrl(painting.images.thumbnail)}
         alt=""

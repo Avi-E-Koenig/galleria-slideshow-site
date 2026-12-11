@@ -1,0 +1,14 @@
+// Images fade in once loaded (FadeImage sets data-loading while they load).
+.fade-image {
+  transition: opacity 400ms ease-out;
+}
+
+.fade-image[data-loading] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-image {
+    transition: none;
+  }
+}

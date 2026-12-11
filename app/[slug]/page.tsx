@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { FadeImage } from '@/components/FadeImage';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SlideFooter } from '@/components/SlideFooter';
 import { ViewImage } from '@/components/ViewImage';
@@ -51,8 +52,7 @@ export default async function Slide({ params }: PageProps<'/[slug]'>) {
                 <span className="visually-hidden">, {painting.year}</span>
               </p>
             </div>
-            {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized 128px portrait */}
-            <img
+            <FadeImage
               className="painting__portrait"
               src={assetUrl(artist.image)}
               alt={`Portrait of ${artist.name}`}
