@@ -23,10 +23,10 @@ export function SlideFooter({ index }: { index: number }) {
             Painting {index + 1} of {paintings.length}
           </p>
         </div>
-        <ArrowKeys prev={prev && `/${prev.slug}`} next={next && `/${next.slug}`} />
+        <ArrowKeys />
         <nav className="slide-footer__nav" aria-label="Slideshow">
-          <StepLink to={prev} label="Previous painting" icon="back" />
-          <StepLink to={next} label="Next painting" icon="next" />
+          <StepLink to={prev} label="Previous painting" icon="back" rel="prev" />
+          <StepLink to={next} label="Next painting" icon="next" rel="next" />
         </nav>
       </div>
     </footer>
@@ -37,17 +37,24 @@ function StepLink({
   to,
   label,
   icon,
+  rel,
 }: {
   to: (typeof paintings)[number] | undefined;
   label: string;
   icon: 'back' | 'next';
+  rel: 'prev' | 'next';
 }) {
   // eslint-disable-next-line @next/next/no-img-element -- static SVG icon
   const img = <img src={`/assets/shared/icon-${icon}-button.svg`} alt="" width="26" height="24" />;
   // First/last slide: nothing to go to, so a faded icon only (hidden from screen readers)
   if (!to) return <span className="slide-footer__step slide-footer__step--disabled">{img}</span>;
   return (
-    <Link className="slide-footer__step" href={`/${to.slug}`} aria-label={`${label}: ${to.name}`}>
+    <Link
+      className="slide-footer__step"
+      href={`/${to.slug}`}
+      rel={rel}
+      aria-label={`${label}: ${to.name}`}
+    >
       {img}
     </Link>
   );
