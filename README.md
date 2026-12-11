@@ -44,7 +44,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [Galleria on Frontend Mentor](https://www.frontendmentor.io/solutions/galleria-nextjs-static-export-sass-cube-css-only-masonry-dialog-L7xe0rAJnP)
 - Code: [GitHub repository](https://github.com/Avi-E-Koenig/galleria-slideshow-site)
 - Live Site URL: [galleria-slideshow-site-rose.vercel.app](https://galleria-slideshow-site-rose.vercel.app/)
 
