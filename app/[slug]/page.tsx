@@ -39,6 +39,7 @@ export default async function Slide({ params }: PageProps<'/[slug]'>) {
                   alt={painting.name}
                   width="654"
                   height="560"
+                  fetchPriority="high" // the LCP image: start loading it first
                 />
               </picture>
               <ViewImage name={painting.name} src={assetUrl(images.gallery)} />
