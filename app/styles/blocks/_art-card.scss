@@ -42,6 +42,10 @@
     min-height: 10.625rem; // 170px gradient band
     padding: var(--space-400);
     background-image: linear-gradient(to bottom, rgb(0 0 0 / 0%), rgb(0 0 0 / 84%));
+
+    // Not in the design: on bright paintings (Great Wave, Boy in the Red Vest)
+    // the gradient alone leaves white text under 3:1. A soft dark halo fixes it.
+    text-shadow: 0 1px 8px rgb(0 0 0 / 80%);
   }
 
   &__title {
