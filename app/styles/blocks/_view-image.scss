@@ -17,6 +17,12 @@
 
   &:hover {
     background-color: rgb(255 255 255 / 25%);
+
+    // Not in the design: on bright paintings the white label vanishes into
+    // the veil (1.13:1 on Great Wave). A dark halo keeps it readable.
+    text-shadow:
+      0 0 4px rgb(0 0 0 / 90%),
+      0 1px 8px rgb(0 0 0 / 80%);
   }
 
   &:focus-visible {
