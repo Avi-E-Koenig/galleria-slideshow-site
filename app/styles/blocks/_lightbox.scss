@@ -1,0 +1,52 @@
+@use '../global/tokens' as *;
+
+// Full painting in a modal <dialog> over an 85% black backdrop.
+.lightbox {
+  width: min(57.3125rem, 100% - 2 * var(--gutter)); // 917px max
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  color: var(--color-white);
+  background: none;
+  border: 0;
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 85%);
+  }
+
+  &__close-form {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: var(--space-400);
+  }
+
+  &__close {
+    font-weight: 700;
+    line-height: 2;
+    letter-spacing: -0.25px;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.25;
+    }
+
+    &:focus-visible {
+      outline-color: var(--color-white);
+    }
+  }
+
+  &__image {
+    width: 100%;
+
+    // Fits short viewports: the whole painting and CLOSE stay on screen
+    max-height: calc(100svh - 7rem);
+    object-fit: contain;
+  }
+}
+
+// No page scrolling behind the open lightbox
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
