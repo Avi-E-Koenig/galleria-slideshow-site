@@ -4,13 +4,13 @@ import data from '../data.json';
 
 describe('masonry columns', () => {
   it.each(Object.entries(COLUMNS))('%s places every painting exactly once', (_, columns) => {
-    const placed = columns.flat().toSorted((a, b) => a - b);
+    const placed = [...columns.flat()].sort((a, b) => a - b);
     expect(placed).toEqual(data.map((_, i) => i));
   });
 
   it('keeps data order inside each column, so grid auto-placement stacks them correctly', () => {
     for (const columns of Object.values(COLUMNS))
-      for (const list of columns) expect([...list]).toEqual(list.toSorted((a, b) => a - b));
+      for (const list of columns) expect([...list]).toEqual([...list].sort((a, b) => a - b));
   });
 
   it('finds the column from the Figma desktop layout', () => {

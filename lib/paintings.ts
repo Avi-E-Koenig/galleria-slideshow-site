@@ -12,7 +12,10 @@ export type Painting = RawPainting & {
 /** `./assets/starry-night/thumbnail.jpg` → `/assets/starry-night/thumbnail.jpg` (served from public/). */
 export const assetUrl = (starterPath: string) => starterPath.replace(/^\.\//, '/');
 
-const slugOf = (p: RawPainting) => p.images.thumbnail.split('/').at(-2)!;
+const slugOf = (p: RawPainting) => {
+  const parts = p.images.thumbnail.split('/');
+  return parts[parts.length - 2];
+};
 
 export const paintings: Painting[] = data.map((p) => ({ ...p, slug: slugOf(p) }));
 
