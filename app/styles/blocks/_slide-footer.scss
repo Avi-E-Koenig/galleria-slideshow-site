@@ -1,0 +1,77 @@
+@use '../global/tokens' as *;
+
+// Progress line, current painting and previous/next links.
+.slide-footer {
+  &__progress {
+    height: 1px;
+    background:
+      linear-gradient(to right, var(--color-black) calc(var(--progress) * 100%), transparent 0),
+      var(--color-grey-150);
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-200);
+    padding: var(--space-200) var(--gutter);
+
+    @include mq($bp-tablet) {
+      padding-block: var(--space-300);
+    }
+  }
+
+  &__title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 2;
+    letter-spacing: -0.25px;
+
+    @include mq($bp-tablet) {
+      margin-bottom: var(--space-100);
+      font-size: 1.125rem;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+  }
+
+  &__artist {
+    font-size: 0.625rem;
+    line-height: 1.2;
+    opacity: 0.75;
+
+    @include mq($bp-tablet) {
+      font-size: 0.8125rem;
+      line-height: 1.25;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-300);
+
+    @include mq($bp-tablet) {
+      gap: var(--space-500);
+    }
+  }
+
+  &__step {
+    transition: opacity 0.2s;
+
+    img {
+      width: 1.0625rem; // 17 × 16 on mobile
+      height: 1rem;
+
+      @include mq($bp-tablet) {
+        width: 1.625rem;
+        height: 1.5rem;
+      }
+    }
+
+    &:hover,
+    &--disabled {
+      opacity: 0.15;
+    }
+  }
+}
