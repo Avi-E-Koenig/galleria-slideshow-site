@@ -16,6 +16,7 @@ This is a solution to the [Galleria slideshow site challenge on Frontend Mentor]
   - [The masonry gallery, with no JavaScript in the browser](#the-masonry-gallery-with-no-javascript-in-the-browser)
   - [The painting page](#the-painting-page)
   - [The lightbox](#the-lightbox)
+  - [Page transitions and image fade-in](#page-transitions-and-image-fade-in)
   - [Where I changed the design, and why](#where-i-changed-the-design-and-why)
   - [What I learned](#what-i-learned)
   - [What tripped me up](#what-tripped-me-up)
@@ -106,6 +107,17 @@ The grid has 5px rows. Each card spans `(height + 40px gap) / 5` rows; the heigh
 
 VIEW IMAGE is rendered as a link to the full image, so it works without JavaScript. Once the page is hydrated, a click opens a native `<dialog>` with `showModal()`. The browser handles the focus trap, Esc, the backdrop's inertness and returning focus to the button. CLOSE is a `form[method=dialog]` button, a click on the backdrop also closes it, and `html:has(.lightbox[open])` stops the page behind from scrolling.
 
+### Page transitions and image fade-in
+
+Added after submitting. React's `<ViewTransition>` drives the browser's View Transitions API:
+
+- The page content crossfades on every navigation, while the header and footer stay put (each has its own `view-transition-name`, with the animation switched off).
+- A gallery card's image and the painting's hero share a name, so the card morphs into the hero and back. They have different aspect ratios, so the snapshots get `object-fit: cover` plus `overflow: clip`; snapshots don't clip like an `<img>` does.
+- Images fade in when they finish loading. `FadeImage` hides only the images that are still loading when it hydrates, so nothing already painted blinks and the LCP hero isn't delayed.
+- With `prefers-reduced-motion` nothing animates, and browsers without the API just switch pages instantly.
+
+What tripped me up: during a transition, the arrow-key listener from the page being left could still be the live one, so → stepped from the old slide. The keys now read the footer's `rel="prev"` / `rel="next"` links when pressed.
+
 ### Where I changed the design, and why
 
 Each change fixes a contrast failure I measured. Everything else follows the Figma file.
@@ -143,7 +155,6 @@ Four of these measurements are of text over photographs, which axe can't calcula
 
 ### Continued development
 
-- A crossfade between slides with the View Transitions API (`prefers-reduced-motion` aware).
 - Use `grid-template-rows: masonry` (or `display: grid-lanes`) once browsers ship it, and keep the explicit columns only where the design wants a particular order.
 
 ### AI Collaboration
