@@ -17,10 +17,10 @@ export function ArtCard({ painting, height }: { painting: Painting; height: numb
         width="327"
         height={height}
       />
-      <span className="art-card__info">
+      <div className="art-card__info">
         <h2 className="art-card__title">{painting.name}</h2>
-        <span className="art-card__artist">{painting.artist.name}</span>
-      </span>
+        <p className="art-card__artist">{painting.artist.name}</p>
+      </div>
     </Link>
   );
 }

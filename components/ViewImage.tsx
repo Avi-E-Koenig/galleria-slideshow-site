@@ -32,7 +32,7 @@ export function ViewImage({ name, src }: { name: string; src: string }) {
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
       >
         <form method="dialog" className="lightbox__close-form">
-          <button className="lightbox__close">Close</button>
+          <button type="submit" className="lightbox__close">Close</button>
         </form>
         {/* eslint-disable-next-line @next/next/no-img-element -- full-size image, static export */}
         <img className="lightbox__image" src={src} alt={name} loading="lazy" />

@@ -11,7 +11,7 @@ export default async function Home() {
       <SiteHeader slideshow={{ href: `/${paintings[0].slug}`, label: 'Start slideshow' }} />
       <main className="wrapper">
         <h1 className="visually-hidden">Galleria: a collection of famous paintings</h1>
-        <ul className="gallery" role="list">
+        <ul className="gallery">
           {paintings.map((painting, i) => (
             <li
               key={painting.slug}
