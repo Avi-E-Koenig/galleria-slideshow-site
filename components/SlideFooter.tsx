@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowKeys } from '@/components/ArrowKeys';
 import { paintings } from '@/lib/paintings';
 
 /** Slideshow progress, current painting and previous/next links. */
@@ -22,6 +23,7 @@ export function SlideFooter({ index }: { index: number }) {
             Painting {index + 1} of {paintings.length}
           </p>
         </div>
+        <ArrowKeys prev={prev && `/${prev.slug}`} next={next && `/${next.slug}`} />
         <nav className="slide-footer__nav" aria-label="Slideshow">
           <StepLink to={prev} label="Previous painting" icon="back" />
           <StepLink to={next} label="Next painting" icon="next" />
