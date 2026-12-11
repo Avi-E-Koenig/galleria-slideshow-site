@@ -2,7 +2,7 @@
 
 body {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto 1fr auto; // header, main, slide footer
   grid-template-columns: minmax(0, 1fr); // long words can't widen the page
   min-height: 100svh;
   font-family: var(--font-serif);

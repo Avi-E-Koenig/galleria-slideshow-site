@@ -1,0 +1,26 @@
+// Black "VIEW IMAGE" button on the hero; hover turns it into a 25% white veil.
+.view-image {
+  position: relative; // above the hero image
+  display: flex;
+  align-items: center;
+  gap: var(--space-200);
+  height: 2.5rem;
+  padding-inline: var(--space-200);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  color: var(--color-white);
+  text-transform: uppercase;
+  background-color: var(--color-black);
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: rgb(255 255 255 / 25%);
+  }
+
+  &:focus-visible {
+    outline-color: var(--color-white);
+    outline-offset: -4px;
+  }
+}

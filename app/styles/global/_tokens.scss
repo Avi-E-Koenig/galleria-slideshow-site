@@ -20,6 +20,9 @@ $bp-desktop: 75em; // 1200px: four 250px+ columns fit from here
   // Figma grey-400 is #7d7d7d (4.12:1 on white); darkened to pass WCAG AA 4.5:1.
   --color-grey-400: #767676;
 
+  // Description text crosses the #f3f3f3 year: needs 4.5:1 against that too.
+  --color-grey-500: #6e6e6e;
+
   --font-serif: var(--font-libre-baskerville), georgia, serif;
 
   --space-100: 0.5rem;

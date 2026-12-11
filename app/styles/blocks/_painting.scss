@@ -1,0 +1,199 @@
+@use '../global/tokens' as *;
+
+// One painting's slide. Mobile stacks everything; from tablet up the heading
+// box overlaps the hero, as in the Figma frames.
+.painting {
+  padding-block: var(--space-300) var(--space-800);
+
+  @include mq($bp-tablet) {
+    padding-block: var(--space-500) var(--space-800);
+  }
+
+  @include mq($bp-desktop) {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-500);
+    padding-block: var(--space-1200) var(--space-1000);
+  }
+
+  // Hero + heading + artist portrait
+  &__intro {
+    display: grid;
+
+    @include mq($bp-tablet) {
+      // Hero spans the first two columns, the heading box the last two
+      grid-template-rows: auto 1fr auto;
+      grid-template-columns: 243fr 232fr 213fr;
+      min-height: 35rem; // 560px hero
+    }
+
+    @include mq($bp-desktop) {
+      flex: 0 1 53rem; // 848px
+      grid-template-columns: 403fr 72fr 373fr;
+      min-height: 39rem; // 624px: the portrait hangs 64px below the hero
+    }
+  }
+
+  &__hero {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    height: 17.5rem; // 280px
+    padding: var(--space-200);
+
+    @include mq($bp-tablet) {
+      grid-row: 1 / -1;
+      grid-column: 1 / 3;
+      align-items: flex-end;
+      height: 35rem; // 560px
+    }
+
+    picture img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__heading {
+    position: relative; // above the hero it overlaps
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-100);
+    width: min(100%, 17.625rem); // 282px box
+    margin-top: -3.5rem; // overlaps the hero's bottom 56px
+    padding: var(--space-300);
+    background-color: var(--color-white);
+
+    @include mq($bp-tablet) {
+      grid-row: 1;
+      grid-column: 2 / 4;
+      gap: var(--space-300);
+      width: auto;
+      margin-top: 0;
+      padding: 0 0 var(--space-800) 4.0625rem; // 65px: 380px text in a 445px box
+    }
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    line-height: 1.25;
+
+    @include mq($bp-tablet) {
+      font-size: 3.5rem;
+      line-height: 1.15;
+    }
+  }
+
+  &__artist {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: var(--color-grey-400);
+  }
+
+  &__portrait {
+    width: 4rem;
+    height: 4rem;
+    margin-left: var(--space-200);
+
+    @include mq($bp-tablet) {
+      grid-row: 3;
+      grid-column: 2 / 4;
+      justify-self: end;
+      width: 8rem;
+      height: 8rem;
+      margin: 0 3.5625rem 0 0; // 57px from the right edge
+    }
+
+    @include mq($bp-desktop) {
+      justify-self: start;
+      margin: 0 0 0 var(--space-1200);
+    }
+  }
+
+  // Big year behind the description
+  &__about {
+    display: grid;
+    margin-top: -1rem; // the year starts just above the portrait's bottom edge
+
+    @include mq($bp-tablet) {
+      margin-top: var(--space-800);
+    }
+
+    @include mq($bp-desktop) {
+      flex: 0 1 29.75rem; // 476px
+      margin-top: 0;
+    }
+
+    // Big year behind the description. Generated content with empty alt text
+    // (`/ ""`): purely visual, skipped by screen readers and contrast checks.
+    &::before {
+      content: attr(data-year);
+      content: attr(data-year) / '';
+      justify-self: end;
+      font-size: 6.25rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--color-grey-100);
+
+      @include mq($bp-tablet) {
+        justify-self: start;
+        font-size: 12.5rem;
+        line-height: 1.15;
+        letter-spacing: -0.2px;
+      }
+
+      @include mq($bp-desktop) {
+        justify-self: end;
+      }
+    }
+
+    &::before,
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  &__text {
+    position: relative; // paints over the year
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-800);
+    margin-top: var(--space-800);
+    font-weight: 700;
+    letter-spacing: -0.25px;
+    color: var(--color-grey-500);
+
+    @include mq($bp-tablet) {
+      justify-content: space-between;
+      justify-self: center;
+      width: min(100%, 28.5625rem); // 457px
+      min-height: 18.9375rem; // 303px
+      margin-top: 4.625rem; // 74px: starts inside the year
+    }
+
+    @include mq($bp-desktop) {
+      justify-self: start;
+      width: min(100%, 21.875rem); // 350px
+      min-height: 28.4375rem; // 455px
+      margin-top: 6.875rem; // 110px
+    }
+  }
+
+  &__source {
+    align-self: flex-start;
+    font-size: 0.5625rem;
+    line-height: 1.25;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: underline;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--color-black);
+    }
+  }
+}
