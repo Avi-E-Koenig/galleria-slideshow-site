@@ -1,0 +1,67 @@
+// Page switches (React <ViewTransition> on the View Transitions API).
+// The page crossfades; a gallery card's image morphs into the painting's hero.
+
+// The header and footer stay put while the page under them changes.
+::view-transition-group(site-header),
+::view-transition-group(slide-footer) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(slide-footer) {
+  display: none;
+}
+
+::view-transition-new(site-header),
+::view-transition-new(slide-footer) {
+  animation: none;
+}
+
+// The footer only exists on painting pages: fade it in and out with the page.
+::view-transition-new(slide-footer):only-child,
+::view-transition-new(.page-fade) {
+  animation: 250ms ease-out 100ms both vt-fade;
+}
+
+::view-transition-old(slide-footer):only-child {
+  display: block;
+}
+
+// Old content fades out quickly, the new content fades in after it.
+::view-transition-old(slide-footer):only-child,
+::view-transition-old(.page-fade) {
+  animation: 150ms ease-in both vt-fade reverse;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 400ms;
+}
+
+// Thumbnail and hero have different aspect ratios: crop instead of stretching.
+// Snapshots don't clip like <img> does, so cover would spill without the clip.
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  overflow: clip;
+  object-fit: cover;
+}
+
+// Clicks during a transition reach the new page instead of the overlay.
+::view-transition {
+  pointer-events: none;
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

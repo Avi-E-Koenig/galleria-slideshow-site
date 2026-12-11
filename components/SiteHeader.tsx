@@ -7,7 +7,7 @@ type Props = {
 
 export function SiteHeader({ slideshow }: Props) {
   return (
-    <header className="site-header">
+    <header className="site-header" style={{ viewTransitionName: 'site-header' }}>
       <Link href="/" className="site-header__logo">
         {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, nothing to optimise */}
         <img src="/assets/shared/logo.svg" alt="Galleria home" width="170" height="48" />

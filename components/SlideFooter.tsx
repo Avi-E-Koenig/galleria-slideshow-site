@@ -9,7 +9,7 @@ export function SlideFooter({ index }: { index: number }) {
   const next = paintings[index + 1];
 
   return (
-    <footer className="slide-footer">
+    <footer className="slide-footer" style={{ viewTransitionName: 'slide-footer' }}>
       <div
         className="slide-footer__progress"
         style={{ '--progress': (index + 1) / paintings.length } as React.CSSProperties}
