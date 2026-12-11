@@ -1,0 +1,11 @@
+// Design tokens from the Figma variables. Runtime values are custom properties.
+:root {
+  --color-black: #000;
+  --color-white: #fff;
+  --color-grey-100: #f3f3f3;
+  --color-grey-150: #e5e5e5;
+  --color-grey-200: #d8d8d8;
+
+  // Figma grey-400 is #7d7d7d (4.12:1 on white); darkened to pass WCAG AA 4.5:1.
+  --color-grey-400: #767676;
+}

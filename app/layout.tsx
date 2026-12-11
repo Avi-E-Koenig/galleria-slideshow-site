@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Libre_Baskerville } from 'next/font/google';
+import './styles/main.scss';
 
 // Self-hosted at build time by next/font: no request to Google at runtime.
 const libreBaskerville = Libre_Baskerville({

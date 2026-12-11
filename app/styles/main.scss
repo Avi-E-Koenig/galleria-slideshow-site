@@ -1,0 +1,3 @@
+// CUBE CSS layers, imported once from app/layout.tsx.
+// Order matters: global defaults first, then compositions, utilities and blocks.
+@use 'global/tokens';
