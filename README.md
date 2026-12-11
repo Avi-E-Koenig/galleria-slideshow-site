@@ -1,104 +1,159 @@
-# Frontend Mentor - Galleria slideshow site
+# Frontend Mentor - Galleria slideshow site solution
 
-![Design preview for the Galleria slideshow site coding challenge](./preview.jpg)
+This is a solution to the [Galleria slideshow site challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/galleria-slideshow-site-tEA4pwsa6). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Why Next.js for a static site](#why-nextjs-for-a-static-site)
+  - [How the CSS is organised: CUBE CSS in Sass](#how-the-css-is-organised-cube-css-in-sass)
+  - [The masonry gallery, with no JavaScript in the browser](#the-masonry-gallery-with-no-javascript-in-the-browser)
+  - [The painting page](#the-painting-page)
+  - [The lightbox](#the-lightbox)
+  - [Where I changed the design, and why](#where-i-changed-the-design-and-why)
+  - [What I learned](#what-i-learned)
+  - [What tripped me up](#what-tripped-me-up)
+  - [Checks](#checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a strong understanding of HTML, CSS, and JavaScript.**
+An art gallery: a masonry grid of 15 paintings, then a slideshow with one page per painting, previous/next links and a lightbox for the full image. Built for Frontend Mentor's Advanced CSS techniques path with Next.js (exported as a static site), Sass organised with CUBE CSS, and only two small client components.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this art gallery slideshow site and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-If you choose to use a JS-heavy approach, we provide a local `data.json` file for the paintings. This means you'll be able to pull the data from there instead of using the separate `.html` files.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the app depending on their device's screen size
 - See hover states for all interactive elements on the page
 - Navigate the slideshow and view each painting in a lightbox
 
-### Want some support on the challenge?
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![A painting page at desktop width: Starry Night on the left with the VIEW IMAGE button, the title and Van Gogh's portrait in the middle, the description over a large faint 1889 on the right, and the progress line with previous/next arrows at the bottom](./screenshot.jpg)
 
-## Where to find everything
+<img src="./screenshot-mobile.jpg" alt="The gallery on a 375px phone: a single column of painting cards" width="375">
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. **Please be sure not to share it with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+### Links
 
-All the required assets for this project are in the `/assets` folder. The assets are already exported for the correct screen size and optimized. Some images are reusable at multiple screen sizes. So if you don't see an image in a specific folder, it will typically be in another folder for that page.
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Code: [GitHub repository](https://github.com/Avi-E-Koenig/galleria-slideshow-site)
+- Live Site URL: [galleria-slideshow-site-rose.vercel.app](https://galleria-slideshow-site-rose.vercel.app/)
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project.
+## My process
 
-## Using AI coding assistants
+### Built with
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+- [Next.js](https://nextjs.org/) 16 (App Router) with `output: 'export'`: every page is prerendered HTML, hosted on [Vercel](https://vercel.com/)
+- React 19 and TypeScript
+- [Sass](https://sass-lang.com/) (SCSS) organised with [CUBE CSS](https://cube.fyi/), linted with Stylelint (`stylelint-config-standard-scss`) and formatted with Prettier
+- CSS Grid (masonry with `grid-auto-flow: dense`), container query units, a native `<dialog>`
+- Libre Baskerville self-hosted by `next/font`
+- [Vitest](https://vitest.dev/) for the gallery layout data, Playwright for behaviour tests in Chromium, Firefox and WebKit
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+### Running it locally
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```sh
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in out/
+npm test           # Vitest
+npm run lint && npm run lint:css
+```
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+### Why Next.js for a static site
 
-## Building your project
+The challenge ships 16 HTML files and a `data.json`. I wanted one source of truth and real URLs for every painting, so the slideshow works when shared or reloaded and without JavaScript. With the App Router, `app/[slug]/page.tsx` plus `generateStaticParams` builds all 15 painting pages from `data.json` at build time (`dynamicParams = false`, so any other path is a 404). `output: 'export'` turns the whole site into plain HTML, CSS and a little JS.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+Everything is a server component except two: the lightbox (`ViewImage`) and the arrow keys (`ArrowKeys`). The previous/next arrows are plain links, so the slideshow works before the JavaScript loads. The cost is the framework's JavaScript: about 175 kB gzipped (Next.js router plus React) for a mostly static site. Lighthouse still gives 100 for performance on the gallery and 97–100 on the painting pages (mobile LCP is the hero JPEG on a simulated slow 4G connection).
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the Figma design file to GitHub. With these premium challenges, please be sure not to share the Figma design file in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+### How the CSS is organised: CUBE CSS in Sass
 
-## Deploying your project
+There are no CSS Modules: `app/styles/main.scss` is imported once in the root layout and loads the layers in cascade order.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+1. **Global**: `_tokens.scss` turns the Figma variables into custom properties (colours, spacing, the font) and holds the two breakpoints as Sass variables plus an `mq()` mixin, because media queries can't read custom properties. Then a reset and the body styles.
+2. **Compositions**: `wrapper` (the page gutter). The gallery grid is a block here because it only exists once.
+3. **Utilities**: `visually-hidden`.
+4. **Blocks**: one partial per component (`site-header`, `gallery`, `art-card`, `painting`, `view-image`, `slide-footer`, `lightbox`), named BEM-style and checked by a Stylelint pattern.
+5. **Exceptions**: state comes from attributes and native states rather than classes: `dialog[open]`, `:hover` / `:focus-visible`, and a `--disabled` modifier on the missing previous/next step.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+Values that come from the data and change per item go in custom properties set inline: a card's height, row span and column (`--height`, `--span`, `--col-tablet`, `--col-desktop`) and the footer's `--progress`. The rules that use them stay in the Sass.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+### The masonry gallery, with no JavaScript in the browser
 
-## Create a custom `README.md`
+The design's columns are arranged by hand. They aren't round-robin, and they aren't "next card into the shortest column" either: Basket of Apples (data item 10) sits in column 4 on desktop, and the tablet layout swaps items 10 and 11. So `lib/masonry.ts` copies the placement from the Figma tablet and desktop frames as column lists, and Vitest checks that every painting appears exactly once and that each column keeps data order.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+The grid has 5px rows. Each card spans `(height + 40px gap) / 5` rows; the height is the thumbnail's natural height, read at build time with `image-size`, because the design shows every card at its thumbnail's height. From tablet up each card is pinned to its column with `grid-column: var(--col-desktop)`. With `grid-auto-flow: dense`, the browser then places it at the first free row in that column. The DOM keeps `data.json` order, so the Tab order moves across the tops of the columns the way the design reads, and since the layout is plain CSS there's no layout shift.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+### The painting page
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+- An art-directed `<picture>`: the small hero on phones, the large one from 768px. The hero is the LCP element, so it loads with `fetchPriority="high"`.
+- From tablet up the white heading box overlaps the hero. The intro is a three-column grid (`243fr 232fr 213fr` on tablet, `403fr 72fr 373fr` on desktop): the hero spans columns 1–2 and the heading box spans 2–3, as in the Figma frames.
+- **The big year is decorative.** At 1.1:1 on white it can't be read, so it's CSS generated content with empty alternative text (`content: attr(data-year) / ""`): screen readers skip it and axe doesn't test it. The year is read out after the artist's name instead, in visually hidden text.
+- On narrow desktops (1200–1440px) the description column is an inline-size container and the year scales with it (`font-size: min(12.5rem, 42cqi)`). Before, the 200px glyphs set the column's minimum width, the hero took all the shrinking, and long titles wrapped onto five lines.
+- The footer's progress line is a gradient sized by `--progress`. It's hidden from screen readers, which hear "Painting 1 of 15" instead. Previous/next links are named after the painting they go to ("Next painting: Girl with a Pearl Earring"). On the first and last slide the missing step shows the design's faded icon and isn't a link.
+- ← and → step through the slideshow (not while the lightbox is open).
 
-## Submitting your solution
+### The lightbox
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+VIEW IMAGE is rendered as a link to the full image, so it works without JavaScript. Once the page is hydrated, a click opens a native `<dialog>` with `showModal()`. The browser handles the focus trap, Esc, the backdrop's inertness and returning focus to the button. CLOSE is a `form[method=dialog]` button, a click on the backdrop also closes it, and `html:has(.lightbox[open])` stops the page behind from scrolling.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+### Where I changed the design, and why
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the Figma design file to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+Each change fixes a contrast failure I measured. Everything else follows the Figma file.
 
-## Sharing your solution
+| Design                                                   | Measured                                          | Change                                         |
+| -------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------- |
+| Grey text #7d7d7d on white                               | 4.12:1 (AA needs 4.5)                             | #767676, 4.54:1                                |
+| Description text where it crosses the big #f3f3f3 year   | 4.09:1                                            | #6e6e6e, 4.60:1                                |
+| White card titles over the gradient on bright paintings  | 2.50:1 (Great Wave), 2.77:1 (Boy in the Red Vest) | a soft dark text-shadow, 3.1:1 or more         |
+| VIEW IMAGE hover: white text on a 25% white veil         | 1.13:1 on Great Wave                              | a dark halo on the text and icon while hovered |
+| Previous/next hover fades to 15%, the same as "disabled" | about 1.4:1                                       | 50% on hover                                   |
 
-There are multiple places you can share your solution:
+Four of these measurements are of text over photographs, which axe can't calculate. I took them from screenshots, using the 5th-percentile background pixel behind the text.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+### What I learned
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+- **`grid-auto-flow: dense` plus a fixed column gives you masonry today.** Each item gets its column from the design and the browser stacks it, without `grid-template-rows: masonry` support and without measuring heights in JavaScript.
+- **Generated content can carry empty alt text.** `content: attr(data-year) / ""` is how CSS says "this text is only decoration", for screen readers and for axe alike.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+### What tripped me up
 
-## Got feedback for us?
+- **The design's column order looked like a rule but isn't one.** I first assumed round-robin, then "shortest column first"; neither matches Figma. The fix was to stop deriving it and copy the placement as data, with a test that keeps the lists honest.
+- **axe checks `aria-hidden` text.** My first version of the year was an `aria-hidden` paragraph, and axe still reported it as a contrast violation.
+- **Min-content can hijack a flex layout.** One huge word (the year) stopped its column from shrinking, so the hero shrank instead and long titles wrapped onto five lines at 1200px. A container query unit on the decoration removed the dependency.
+- **A `<span>` can't contain a heading**, even inside a link. html-validate caught it, so the card info became a `<div>`.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+### Checks
 
-**Have fun building!** 🚀
+- axe-core (WCAG 2.2 A/AA and best practices): no violations on the gallery and the painting pages at 375px, 768px and 1440px.
+- html-validate on the exported HTML: our markup is clean. What's left is React's own serialisation (`charSet`, `async=""`, a `_R_` id) and the inline custom properties described above.
+- Lighthouse on the live site, mobile and desktop: 100 in all four categories on the gallery, and 97–100 performance with 100 in the other three on a painting page. CLS is 0.
+- Behaviour tests (Playwright) in Chromium, Firefox and WebKit: gallery order, start/stop slideshow, previous/next links and arrow keys, the lightbox opening as a modal, focus moving in and back, and closing by Esc, the CLOSE button and the backdrop.
+- A pixel diff against the Figma frames at 375, 768 and 1440 (2.9–5.2% of pixels differ on the gallery). Most of what's left is image cropping and the design's own text: Figma names the Boy in the Red Vest's painter as Edward Hopper, while `data.json` (correctly) says Paul Cézanne.
+- No sideways scrolling or overlapping elements from 320px to 1920px in all three engines. On the gallery the sweep also covered landscape phones, 200% and 400% zoom, and 20px and 32px default text.
+
+### Continued development
+
+- A crossfade between slides with the View Transitions API (`prefers-reduced-motion` aware).
+- Use `grid-template-rows: masonry` (or `display: grid-lanes`) once browsers ship it, and keep the explicit columns only where the design wants a particular order.
+
+### AI Collaboration
+
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
+
+- I chose the stack (Next.js static export on Vercel, Sass with CUBE CSS) and decided every change from the design. Claude read the values from the Figma file and drafted the components, the Sass, the tests and this README.
+- Scripted checks compared the build with the design, ran axe-core, html-validate and the behaviour tests, measured contrast over the paintings, and checked screen sizes, zoom and text sizes in three browser engines.
+
+## Author
+
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
