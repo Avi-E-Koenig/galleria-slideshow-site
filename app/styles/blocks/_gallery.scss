@@ -1,0 +1,40 @@
+@use '../global/tokens' as *;
+
+// Masonry gallery. Each card spans enough 5px rows for its height plus the
+// 40px gap (`--span`, set from the thumbnail's height at build time). From
+// tablet up every card is pinned to its Figma column (`--col-tablet`,
+// `--col-desktop`); `dense` then stacks it at the first free row of that
+// column, so no JavaScript runs in the browser.
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 5px;
+  grid-auto-flow: row dense;
+  max-width: 19.375rem; // 310px card column on mobile
+  margin-inline: auto;
+  padding-block: var(--space-300) var(--space-500);
+
+  @include mq($bp-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-500);
+    max-width: 41.25rem; // 2 × 310 + 40
+    padding-block: var(--space-500);
+  }
+
+  @include mq($bp-desktop) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  > * {
+    grid-row: span var(--span);
+
+    @include mq($bp-tablet) {
+      grid-column: var(--col-tablet);
+    }
+
+    @include mq($bp-desktop) {
+      grid-column: var(--col-desktop);
+    }
+  }
+}
