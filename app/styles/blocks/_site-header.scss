@@ -1,0 +1,49 @@
+@use '../global/tokens' as *;
+
+// Logo + slideshow toggle, with a 1px rule underneath. The rule runs edge to
+// edge on mobile and tablet, and stops at the content edges on desktop.
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+  padding: var(--space-300) var(--gutter);
+  border-bottom: 1px solid var(--color-grey-150);
+
+  @include mq($bp-tablet) {
+    padding-top: 1.875rem; // 30px in the tablet frame
+  }
+
+  @include mq($bp-desktop) {
+    margin-inline: var(--gutter);
+    padding: var(--space-500) 0;
+  }
+
+  &__logo img {
+    width: auto;
+    height: 2rem;
+
+    @include mq($bp-desktop) {
+      height: 3rem;
+    }
+  }
+
+  &__toggle {
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 2px;
+    color: var(--color-grey-400);
+    text-transform: uppercase;
+    transition: color 0.2s;
+
+    @include mq($bp-tablet) {
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+    }
+
+    &:hover {
+      color: var(--color-black);
+    }
+  }
+}

@@ -1,3 +1,11 @@
-// CUBE CSS layers, imported once from app/layout.tsx.
-// Order matters: global defaults first, then compositions, utilities and blocks.
+// CUBE CSS: global → compositions → utilities → blocks (exceptions live in
+// the blocks as data-attribute / aria-state selectors). The @use order is the
+// cascade order. Imported once from app/layout.tsx.
 @use 'global/tokens';
+@use 'global/reset';
+@use 'global/global';
+@use 'compositions/wrapper';
+@use 'utilities/visually-hidden';
+@use 'blocks/site-header';
+@use 'blocks/gallery';
+@use 'blocks/art-card';

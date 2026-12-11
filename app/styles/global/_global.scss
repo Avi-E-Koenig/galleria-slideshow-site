@@ -1,0 +1,18 @@
+@use 'tokens' as *;
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr); // long words can't widen the page
+  min-height: 100svh;
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+  line-height: 2;
+  color: var(--color-black);
+  background-color: var(--color-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 4px;
+}

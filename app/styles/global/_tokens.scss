@@ -1,4 +1,15 @@
-// Design tokens from the Figma variables. Runtime values are custom properties.
+// Design tokens from the Figma variables.
+// Sass variables: build-time constants (breakpoints). Custom properties: values used at runtime.
+
+$bp-tablet: 48em; // 768px
+$bp-desktop: 75em; // 1200px: four 250px+ columns fit from here
+
+@mixin mq($min) {
+  @media (width >= $min) {
+    @content;
+  }
+}
+
 :root {
   --color-black: #000;
   --color-white: #fff;
@@ -8,4 +19,22 @@
 
   // Figma grey-400 is #7d7d7d (4.12:1 on white); darkened to pass WCAG AA 4.5:1.
   --color-grey-400: #767676;
+
+  --font-serif: var(--font-libre-baskerville), georgia, serif;
+
+  --space-100: 0.5rem;
+  --space-200: 1rem;
+  --space-300: 1.5rem;
+  --space-400: 2rem;
+  --space-500: 2.5rem;
+  --space-800: 4rem;
+  --space-1000: 5rem;
+  --space-1200: 6rem;
+
+  // Page side gutter: 24px mobile, 40px from tablet up
+  --gutter: var(--space-300);
+
+  @include mq($bp-tablet) {
+    --gutter: var(--space-500);
+  }
 }
